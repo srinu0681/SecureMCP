@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.5" />
+    <PackageReference Include="Microsoft.Identity.Web" Version="4.7.0" />
+	<PackageReference Include="Microsoft.SemanticKernel" Version="1.74.0" />
+	<PackageReference Include="ModelContextProtocol" Version="1.2.0" />
+	<PackageReference Include="Microsoft.SemanticKernel.Agents.Core" Version="1.74.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.AspNetCore.Authentication.JwtBearer">
+      <HintPath>..\..\..\Nuget\GlobalPackages\microsoft.aspnetcore.authentication.jwtbearer\10.0.5\lib\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+	<PropertyGroup>
+		<NoWarn>$(NoWarn);SKEXP0001,SKEXP0010,SKEXP0020,SKEXP0050,SKEXP0130,SKEXP0110</NoWarn>
+	</PropertyGroup>	
+
+</Project>

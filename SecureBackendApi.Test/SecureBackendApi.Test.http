@@ -1,0 +1,6 @@
+@SecureBackendApi.Test_HostAddress = http://localhost:5298
+
+GET {{SecureBackendApi.Test_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

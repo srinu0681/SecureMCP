@@ -1,0 +1,6 @@
+@SecureMCPServer.Test_HostAddress = http://localhost:5174
+
+GET {{SecureMCPServer.Test_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
