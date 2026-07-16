@@ -29,4 +29,22 @@ public class SecureDataTool(IAuthorizationService authz,
 
         return $"Sensitive data for resource {resourceId}: [REDACTED]";
     }
+
+    [McpServerTool(Name = "put_sensitive_data")]
+    [Description("Updates sensitive data — requires 'DataWriter' app role")]
+    public async Task<string> PutDataAsync(
+        [Description("Resource ID")] string resourceId,
+        [Description("New data")] string data)
+    {
+        var httpContext = _httpContextAccessor.HttpContext
+            ?? throw new UnauthorizedAccessException("No HTTP context available");
+
+        var user = httpContext.User;
+
+        var result = await _authz.AuthorizeAsync(user, "DataWriterPolicy");
+        if (!result.Succeeded)
+            throw new UnauthorizedAccessException("Requires 'DataWriter' role");
+
+        return $"Successfully updated data for resource {resourceId}";
+    }
 }
